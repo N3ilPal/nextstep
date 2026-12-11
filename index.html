@@ -2,1113 +2,703 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NextStep | East Los Angeles</title>
-
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>NextStep | Your financial roadmap</title>
 <style>
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font: 16px/1.6 system-ui, sans-serif;
-  background: #f5f8f4;
-  color: #203b34;
-}
-
-header {
-  background: #163e34;
-  color: white;
-  padding: 40px max(24px, calc((100% - 850px)/2));
-}
-
-header span {
-  color: #cbe69c;
-}
-
-.logo {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-h1 {
-  font-size: clamp(32px, 5vw, 48px);
-  line-height: 1.1;
-  margin: 24px 0;
-}
-
-h2 {
-  line-height: 1.25;
-}
-
-header nav {
-  margin-top: 24px;
-}
-
-header nav a {
-  color: #dceebc;
-}
-
-main, footer {
-  max-width: 850px;
-  margin: auto;
-  padding: 24px;
-}
-
-main > section {
-  margin-bottom: 48px;
-  scroll-margin-top: 24px;
-}
-
-button, a, input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-  outline: 3px solid #b27b16;
-  outline-offset: 3px;
-}
-
-a {
-  color: #176547;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-/* LARGE QUICK START BUTTON */
-
-.hero-actions {
-  margin-top: 26px;
-}
-
-.quick-button {
-  display: block;
-  width: 100%;
-  max-width: 640px;
-  text-align: left;
-  padding: 24px 26px;
-  border: none;
-  border-radius: 12px;
-  background: #cbe69c;
-  color: #163e34;
-  box-shadow: 0 5px 14px #0002;
-  transition: background 0.2s;
-}
-
-.quick-button strong {
-  display: block;
-  font-size: clamp(25px, 4vw, 34px);
-  line-height: 1.2;
-}
-
-.quick-button small {
-  display: block;
-  font-size: 15px;
-  margin-top: 8px;
-  font-weight: 500;
-}
-
-.quick-button:hover {
-  background: #e0f2ba;
-}
-
-/* DECISION TREE */
-
-.tree {
-  background: white;
-  border: 1px solid #d5e0d6;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 24px;
-  text-align: center;
-}
-
-.top {
-  background: #204d3e;
-  color: white;
-  border-radius: 8px;
-  padding: 12px;
-  max-width: 300px;
-  margin: auto;
-}
-
-.stem {
-  height: 24px;
-  border-left: 2px solid #91a995;
-  width: 0;
-  margin: auto;
-}
-
-.line {
-  height: 16px;
-  border: 2px solid #91a995;
-  border-bottom: 0;
-  margin: 0 12.5%;
-}
-
-.branches {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.node {
-  padding: 12px 5px;
-  background: #e5eee1;
-  border-radius: 8px;
-  font-size: 14px;
-  border: 1px solid transparent;
-  color: #203b34;
-}
-
-.node.active {
-  background: #b9d99d;
-  border-color: #6b9b64;
-  font-weight: bold;
-}
-
-.node small {
-  font-size: 11px;
-}
-
-.option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: white;
-  border: 1px solid #b7c9bc;
-  border-radius: 9px;
-  padding: 16px;
-  margin: 10px 0;
-  color: #204b3e;
-  font-weight: bold;
-}
-
-.option:hover {
-  background: #e9f3df;
-}
-
-.small {
-  font-size: 13px;
-  color: #52665b;
-}
-
-.tag {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  color: #33775a;
-}
-
-.bar {
-  height: 8px;
-  background: #dce6dc;
-  border-radius: 8px;
-  overflow: hidden;
-  margin: 12px 0;
-}
-
-.fill {
-  background: #42805b;
-  height: 100%;
-  transition: width 0.2s;
-}
-
-.task {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  background: white;
-  border: 1px solid #d5e0d6;
-  border-radius: 9px;
-  padding: 16px;
-  margin: 10px 0;
-}
-
-.task input {
-  width: 20px;
-  height: 20px;
-  accent-color: #33775a;
-  flex-shrink: 0;
-  margin-top: 4px;
-}
-
-.task p {
-  margin: 5px 0 10px;
-  font-size: 14px;
-}
-
-.task a {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.task label {
-  cursor: pointer;
-}
-
-.back {
-  background: transparent;
-  border: 0;
-  color: #285d45;
-  padding: 12px 0;
-}
-
-.primary {
-  background: #204d3e;
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  padding: 12px 18px;
-  margin-right: 14px;
-  font-weight: 600;
-}
-
-.crumb {
-  display: inline-block;
-  background: #e4ecdf;
-  border-radius: 5px;
-  padding: 5px 9px;
-  margin: 3px;
-  font-size: 12px;
-}
-
-/* RESOURCE DIRECTORY */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 12px;
-}
-
-.resource {
-  background: white;
-  border: 1px solid #d5e0d6;
-  border-radius: 10px;
-  padding: 18px;
-}
-
-.resource h3 {
-  font-size: 17px;
-  margin: 5px 0;
-}
-
-.resource p {
-  font-size: 14px;
-}
-
-.resource a {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-/* BUDGET CALCULATOR */
-
-.budgetrow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin: 12px 0;
-}
-
-.budgetrow input {
-  width: 120px;
-  padding: 8px;
-  font: inherit;
-  border: 1px solid #aebfb0;
-  border-radius: 5px;
-}
-
-.budget-result {
-  background: #e5eee1;
-  border-radius: 8px;
-  padding: 20px;
-  margin-top: 20px;
-}
-
-#remaining {
-  font-size: 32px;
-  font-weight: bold;
-}
-
-/* HIDDEN QUICK START PANEL */
-
-.quick-panel {
-  background: #e8f0e3;
-  border: 1px solid #c4d8bd;
-  border-radius: 14px;
-  padding: 24px;
-}
-
-.quick-panel h2 {
-  margin-top: 5px;
-}
-
-.quick-panel .bar {
-  background: #cbdac6;
-}
-
-.quick-panel .task {
-  margin: 12px 0;
-}
-
-.quick-panel .back {
-  font-size: 14px;
-}
-
-.panel-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.close-button {
-  background: white;
-  border: 1px solid #aebfb0;
-  color: #204d3e;
-  padding: 7px 12px;
-  border-radius: 6px;
-}
-
-.help-box {
-  background: white;
-  border: 1px solid #c4d8bd;
-  border-radius: 10px;
-  padding: 20px;
-  margin-top: 24px;
-}
-
-footer {
-  border-top: 1px solid #d5e0d6;
-}
-
-@media(max-width: 480px) {
-
-  main {
-    padding: 16px;
-  }
-
-  .branches {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .line {
-    display: none;
-  }
-
-  .node {
-    font-size: 13px;
-  }
-
-  .quick-panel {
-    padding: 16px;
-  }
-
-  .quick-button {
-    padding: 20px;
-  }
-
-}
-
-@media(prefers-reduced-motion: reduce) {
-
-  html {
-    scroll-behavior: auto;
-  }
-
-  * {
-    transition: none !important;
-  }
-
-}
-
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f5f8f4;color:#203b34}
+header{background:#163e34;color:white;padding:40px max(24px,calc((100% - 850px)/2))}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:15px 0}
+header span{color:#cbe69c}
+main,footer{max-width:850px;margin:auto;padding:24px}
+h2{line-height:1.25}
+button,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b27b16;outline-offset:3px}
+.tree{background:white;border:1px solid #d5e0d6;border-radius:12px;padding:18px;margin-bottom:24px;text-align:center}
+.branches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.node{padding:12px 5px;background:#e5eee1;border-radius:8px;font-size:14px}
+.node.active{background:#b9d99d;font-weight:bold}
+.stem{height:24px;border-left:2px solid #91a995;width:0;margin:auto}
+.line{height:16px;border:2px solid #91a995;border-bottom:0;margin:0 12.5%}
+.option{display:block;width:100%;text-align:left;background:white;border:1px solid #b7c9bc;border-radius:9px;padding:16px;margin:10px 0;color:#204b3e;font-weight:bold}
+.option:hover{background:#e9f3df}
+.small{font-size:13px;color:#52665b}
+.bar{height:8px;background:#dce6dc;border-radius:8px;overflow:hidden;margin:12px 0}
+.fill{background:#42805b;height:100%}
+.task{display:flex;gap:12px;background:white;border:1px solid #d5e0d6;border-radius:9px;padding:16px;margin:10px 0}
+.task input{width:20px;height:20px;accent-color:#33775a;flex-shrink:0}
+.task p{margin:5px 0}
+a{color:#176547}
+.back{background:transparent;border:0;color:#285d45;padding:12px 0}
+.primary{background:#204d3e;color:white;border:0;border-radius:7px;padding:12px 18px;margin-right:14px}
+.crumb{display:inline-block;background:#e4ecdf;border-radius:5px;padding:5px 9px;margin:3px;font-size:12px}
+footer{border-top:1px solid #d5e0d6}
+.top{background:#204d3e;color:white;border-radius:8px;padding:10px;max-width:300px;margin:auto}
+
+@media(max-width:400px){
+.node{font-size:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto}
+}
+
+header nav{margin-top:20px}
+header nav a{color:#dceebc}
+main>section{margin-bottom:42px;scroll-margin-top:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.resource{background:white;border:1px solid #d5e0d6;border-radius:10px;padding:18px}
+.resource h3{font-size:17px;margin:5px 0}
+.resource p{font-size:14px}
+.budgetrow{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.budgetrow input{width:120px;padding:8px;font:inherit;border:1px solid #aebfb0;border-radius:5px}
+
+@media(max-width:480px){
+.branches{grid-template-columns:repeat(2,1fr)}
+.line{display:none}
+}
+
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-actions a{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:700;text-decoration:none}
+.quick-button{background:#cbe69c;color:#163e34}
+.road-button{border:1px solid #b5cfc0;color:white}
+.quick-panel{background:#e8f0e3;border:1px solid #c4d8bd;border-radius:14px;padding:22px}
+.quick-panel h2{margin-top:5px}
+.quick-panel .task{margin:10px 0}
+.quick-panel .task label{font-weight:700;cursor:pointer}
+.quick-panel .task p{font-size:14px}
+.quick-panel .task a{font-size:14px}
+.quick-panel .task input{margin-top:4px}
+.quick-panel .bar{background:#cbdac6}
+.quick-panel .back{font-size:14px}
+.quick-panel summary{cursor:pointer;font-weight:700;color:#204d3e}
+.quick-panel details[open] summary{margin-bottom:12px}
+
+.hero-actions .quick-button{
+display:block;
+width:100%;
+max-width:640px;
+text-align:left;
+padding:22px 26px;
+border:0;
+border-radius:12px;
+background:#cbe69c;
+color:#163e34;
+box-shadow:0 5px 14px #0002;
+cursor:pointer
+}
+
+.quick-button strong{
+display:block;
+font-size:clamp(24px,4vw,32px);
+line-height:1.2
+}
+
+.quick-button small{
+display:block;
+font-size:15px;
+margin-top:8px;
+font-weight:500
+}
+
+.quick-button:hover{background:#e0f2ba}
+
+section[hidden]{display:none}
 </style>
 </head>
 
 <body>
 
-<header id="page-top">
+<header>
 
-  <div class="logo">
-    next<span>step.</span>
-  </div>
+<strong style="font-size:24px">
+next<span>step.</span>
+</strong>
 
-  <h1>Your future. Your next step.</h1>
+<h1>Your future. Your next step.</h1>
 
-  <p>
-    Free financial and career guidance for East Los Angeles
-    students in grades 9–12, with extra support for juniors,
-    seniors and recent graduates.
-  </p>
+<p>
+Free financial and career guidance for East Los Angeles students in grades 9–12, with extra support for juniors, seniors and recent graduates.
+</p>
 
-  <span>
-    NO ACCOUNT REQUIRED · PERSONALIZED ROADMAP
-  </span>
+<span>NO ACCOUNT REQUIRED · PERSONALIZED ROADMAP</span>
 
-  <!-- SINGLE LARGE QUICK START BUTTON -->
+<div class="hero-actions">
 
-  <div class="hero-actions">
+<button aria-controls="quickstart"
+aria-expanded="false"
+class="quick-button"
+id="quick-link"
+type="button">
 
-    <button
-      class="quick-button"
-      id="quick-link"
-      type="button"
-      aria-controls="quickstart"
-      aria-expanded="false">
+<strong>Quick Start Guide →</strong>
 
-      <strong>Quick Start Guide →</strong>
+<small>
+Just graduated? Get essential financial advice, benefits and links.
+</small>
 
-      <small>
-        Just graduated? Get essential financial advice,
-        government assistance and useful links.
-      </small>
+</button>
 
-    </button>
+</div>
 
-  </div>
-
-  <nav>
-    <a href="#roadmap">My roadmap</a>
-    ·
-    <a href="#resources">Resource directory</a>
-    ·
-    <a href="#budget">Budget tool</a>
-    ·
-    <a href="#about">About the project</a>
-  </nav>
+<nav>
+<a href="#roadmap">My roadmap</a> ·
+<a href="#resources">Resource directory</a> ·
+<a href="#budget">Budget tool</a> ·
+<a href="#about">About the project</a>
+</nav>
 
 </header>
 
 <main>
 
-<!-- PERSONALIZED PATHWAY IS THE FIRST SECTION -->
-
 <section id="roadmap">
 
-  <div class="tag">YOUR PERSONALIZED ROADMAP</div>
+<h2>Find your pathway</h2>
 
-  <h2>Find your pathway</h2>
+<p>
+Take the optional questionnaire or browse the free resources below. No sign-in needed.
+</p>
 
-  <p>
-    Take our short, optional questionnaire to receive
-    financial advice based on your plans after high school.
-    No sign-in is required.
-  </p>
+<div class="tree">
 
-  <div class="tree">
+<div class="top">Life after high school</div>
 
-    <div class="top">
-      Life after high school
-    </div>
+<div class="stem"></div>
 
-    <div class="stem"></div>
-    <div class="line"></div>
+<div class="line"></div>
 
-    <div class="branches">
+<div class="branches">
 
-      <button class="node" data-path="college" id="college">
-        College
-        <br>
-        <small>Financial aid & costs</small>
-      </button>
+<div class="node" id="college">
+College<br/>
+<small>Financial aid &amp; costs</small>
+</div>
 
-      <button class="node" data-path="work" id="work">
-        No college
-        <br>
-        <small>Jobs & training</small>
-      </button>
+<div class="node" id="work">
+No college<br/>
+<small>Jobs &amp; training</small>
+</div>
 
-      <button class="node" data-path="trade" id="trade">
-        Trade / apprenticeship
-        <br>
-        <small>Paid training</small>
-      </button>
+<div class="node" id="trade">
+Trade / apprenticeship<br/>
+<small>Paid training</small>
+</div>
 
-      <button class="node" data-path="unsure" id="unsure">
-        Undecided
-        <br>
-        <small>Explore options</small>
-      </button>
+<div class="node" id="unsure">
+Undecided<br/>
+<small>Explore options</small>
+</div>
 
-    </div>
+</div>
 
-  </div>
+</div>
 
-  <div id="trail"></div>
+<div id="trail"></div>
 
-  <section id="screen" aria-live="polite"></section>
+<section aria-live="polite" id="screen"></section>
 
 </section>
-
-<!-- RESOURCE DIRECTORY -->
 
 <section id="resources">
 
-  <div class="tag">EAST LOS ANGELES RESOURCE HUB</div>
+<span class="small">EAST LOS ANGELES RESOURCE HUB</span>
 
-  <h2>Free resources</h2>
+<h2>12 free resources</h2>
 
-  <p>
-    Explore financial education, employment services,
-    financial aid and basic-needs assistance without
-    completing the questionnaire.
-  </p>
+<p>
+Browse resources without taking the questionnaire. These are referral resources and potential partners, not confirmed partnerships. Check eligibility and service areas.
+</p>
 
-  <p class="small">
-    These organizations are referral resources and
-    potential partners, not confirmed partnerships.
-    Eligibility and service areas vary.
-  </p>
+<div class="cards">
 
-  <div class="cards" id="resource-list"></div>
+<article class="resource">
+<span class="small">Money skills</span>
+<h3>CFPB Youth Financial Education</h3>
+<p>Financial knowledge, activities, decision-making.</p>
+<a href="https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">Money skills</span>
+<h3>FDIC Money Smart</h3>
+<p>Banking, saving, financial skills.</p>
+<a href="https://www.fdic.gov/consumer-resource-center/teacher-online-resource-center" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">Classroom learning</span>
+<h3>Next Gen Personal Finance</h3>
+<p>Free classroom lessons and simulations.</p>
+<a href="https://www.ngpf.org/" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">College aid</span>
+<h3>Federal Student Aid / FAFSA</h3>
+<p>Federal financial-aid application and guidance.</p>
+<a href="https://studentaid.gov/h/apply-for-aid/fafsa" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">College aid</span>
+<h3>California Cash for College</h3>
+<p>Free application workshops and guidance.</p>
+<a href="https://cash4college.csac.ca.gov/" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">College aid</span>
+<h3>California Student Aid Commission</h3>
+<p>State aid and California Dream Act pathways.</p>
+<a href="https://www.csac.ca.gov/" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">College savings</span>
+<h3>CalKIDS</h3>
+<p>Check eligibility for college/career savings support.</p>
+<a href="https://calkids.org/" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">Career planning</span>
+<h3>California Colleges</h3>
+<p>College and career planning.</p>
+<a href="https://www.californiacolleges.edu/" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">Local employment</span>
+<h3>LA County Youth@Work</h3>
+<p>Paid work experience, ages 14–24; eligibility varies.</p>
+<a href="https://www.ajcc.lacounty.gov/job-seekers/population-specific-placement-services/youth-work-ages-14-24" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">Local employment</span>
+<h3>LA City YouthSource</h3>
+<p>Youth education, training, and job pathways; check service areas.</p>
+<a href="https://cid.lacity.gov/youth-services/youthsource-centers" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">Local employment</span>
+<h3>LA County AJCC locations</h3>
+<p>Find nearby career and employment services.</p>
+<a href="https://www.ajcc.lacounty.gov/ajcc" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+<article class="resource">
+<span class="small">Basic needs</span>
+<h3>CalFresh eligibility</h3>
+<p>Food support information; special eligibility rules apply.</p>
+<a href="https://calfresh.dss.ca.gov/food/eligibility/index.html" rel="noopener" target="_blank">Visit resource ↗</a>
+</article>
+
+</div>
 
 </section>
-
-<!-- BUDGET CALCULATOR -->
 
 <section id="budget">
 
-  <div class="tag">FINANCIAL TOOLS</div>
+<h2>Monthly budget calculator</h2>
 
-  <h2>Monthly budget calculator</h2>
+<div class="resource">
 
-  <div class="resource">
+<p>Enter monthly take-home income and essential expenses.</p>
 
-    <p>
-      Enter your monthly take-home income and expenses.
-      See how much money you have remaining each month.
-    </p>
+<label class="budgetrow">
+Income
+<input class="money" id="earn" min="0" type="number" value="0"/>
+</label>
 
-    <label class="budgetrow">
-      Monthly income
-      <input class="money" id="earn" type="number" min="0" value="0">
-    </label>
+<label class="budgetrow">
+Housing
+<input class="money" id="rent" min="0" type="number" value="0"/>
+</label>
 
-    <label class="budgetrow">
-      Housing
-      <input class="money" id="rent" type="number" min="0" value="0">
-    </label>
+<label class="budgetrow">
+Food
+<input class="money" id="food" min="0" type="number" value="0"/>
+</label>
 
-    <label class="budgetrow">
-      Food
-      <input class="money" id="food" type="number" min="0" value="0">
-    </label>
+<label class="budgetrow">
+Transportation
+<input class="money" id="travel" min="0" type="number" value="0"/>
+</label>
 
-    <label class="budgetrow">
-      Transportation
-      <input class="money" id="travel" type="number" min="0" value="0">
-    </label>
+<label class="budgetrow">
+Education
+<input class="money" id="school" min="0" type="number" value="0"/>
+</label>
 
-    <label class="budgetrow">
-      Education
-      <input class="money" id="school" type="number" min="0" value="0">
-    </label>
+<label class="budgetrow">
+Other expenses
+<input class="money" id="other" min="0" type="number" value="0"/>
+</label>
 
-    <label class="budgetrow">
-      Other expenses
-      <input class="money" id="other" type="number" min="0" value="0">
-    </label>
+<h3>
+Money remaining:
+<output id="remaining">$0</output>
+</h3>
 
-    <div class="budget-result">
-
-      Money remaining each month
-
-      <div>
-        <output id="remaining">$0.00</output>
-      </div>
-
-      <p id="budget-note"></p>
-
-    </div>
-
-  </div>
+</div>
 
 </section>
-
-<!-- GRADE LEVEL RESOURCES -->
-
-<section id="grades">
-
-  <h2>Prepare at every grade level</h2>
-
-  <div class="cards">
-
-    <article class="resource">
-
-      <div class="tag">GRADE 9</div>
-
-      <h3>Learn the basics</h3>
-
-      <p>
-        Understand needs versus wants, saving money,
-        financial goals and career interests.
-      </p>
-
-    </article>
-
-    <article class="resource">
-
-      <div class="tag">GRADE 10</div>
-
-      <h3>Build practical skills</h3>
-
-      <p>
-        Learn about banking, budgeting, credit and
-        employment. Begin developing your résumé.
-      </p>
-
-    </article>
-
-    <article class="resource">
-
-      <div class="tag">GRADE 11</div>
-
-      <h3>Explore your options</h3>
-
-      <p>
-        Research colleges, internships, career training,
-        apprenticeships and financial assistance.
-      </p>
-
-    </article>
-
-    <article class="resource">
-
-      <div class="tag">GRADE 12</div>
-
-      <h3>Prepare for independence</h3>
-
-      <p>
-        Complete appropriate financial aid applications,
-        develop a budget, explore employment and make
-        a plan for after graduation.
-      </p>
-
-    </article>
-
-  </div>
-
-</section>
-
-<!-- ABOUT THE PROJECT -->
 
 <section id="about">
 
-  <div class="tag">EQUAL ACCESS TO OPPORTUNITY</div>
+<span class="small">OUR PROJECT</span>
 
-  <h2>Our mission</h2>
+<h2>Equal access to opportunity</h2>
 
-  <div class="resource">
+<p>
+Our mission is to reduce educational and economic opportunity gaps by providing East Los Angeles high school students with accessible financial literacy education, career guidance, basic-needs resources, and clear pathways after graduation. We recognize that students do not begin adulthood with equal access to financial support, school guidance, or economic opportunity. We connect students with practical tools while making visible the structural barriers that shape their choices.
+</p>
 
-    <p>
-      Our mission is to reduce educational and economic
-      opportunity gaps by providing East Los Angeles high
-      school students with accessible financial literacy
-      education, career guidance, basic-needs resources
-      and clear pathways after graduation.
-    </p>
+<h3>Research question</h3>
 
-    <p>
-      We recognize that students do not begin adulthood
-      with equal access to financial support, school
-      guidance or economic opportunity. We connect
-      students with practical tools while making visible
-      the structural barriers that shape their choices.
-    </p>
+<p>
+How do racial and socioeconomic inequalities in educational resources affect high school students’ financial preparedness and postgraduation opportunities, and how might a school-supported resource hub help reduce information and access gaps in East Los Angeles?
+</p>
 
-    <h3>Who is this website for?</h3>
+<h3>Core claim</h3>
 
-    <p>
-      East Los Angeles students in grades 9–12, with the
-      strongest transition resources for juniors, seniors
-      and recent high school graduates.
-    </p>
+<p>
+Financial knowledge is valuable, but unequal school resources, household wealth, housing stability, and access to guidance shape which choices students can realistically make. The site supplements existing counseling and instruction rather than claiming to solve structural poverty.
+</p>
 
-    <p>
-      Resource pages are free and open. No sign-in is
-      required. Pilot schools and partner organizations
-      remain proposed, not confirmed.
-    </p>
+<h3>School implementation</h3>
 
-    <h3>Our research question</h3>
+<p>
+Target: East Los Angeles high school students in grades 9–12, with the strongest transition resources for juniors and seniors. Pilot schools and partners are proposed, not confirmed.
+</p>
 
-    <p>
-      How do racial and socioeconomic inequalities in
-      educational resources affect high school students'
-      financial preparedness and postgraduation
-      opportunities, and how might a school-supported
-      resource hub help reduce information and access
-      gaps in East Los Angeles?
-    </p>
+<ol>
+<li>Introduce the website at a counseling appointment.</li>
+<li>Offer a short optional needs questionnaire.</li>
+<li>Connect resources to instruction, potentially as a senior-year activity.</li>
+<li>Revisit student goals each term. Schools could use voluntary anonymous feedback to evaluate participation.</li>
+</ol>
 
-    <h3>Our core claim</h3>
+<h3>California personal finance policy</h3>
 
-    <p>
-      Financial knowledge is valuable, but unequal school
-      resources, household wealth, housing stability and
-      access to guidance shape which choices students
-      can realistically make.
-    </p>
+<p>
+According to the project notes, AB 2927 requires public high schools, including charter schools, to offer a one-semester personal finance course beginning in 2027–28. It becomes a graduation requirement for the class of 2031 (2030–31).
 
-    <p>
-      NextStep supplements existing counseling and
-      instruction rather than claiming to solve
-      structural poverty.
-    </p>
+<a href="https://www.cde.ca.gov/ci/cr/cf/personalfinance.asp">California Department of Education</a>.
+</p>
 
-  </div>
+<h3>Research foundations</h3>
 
-</section>
+<div class="cards">
 
-<!-- SCHOOL IMPLEMENTATION -->
+<article class="resource">
 
-<section id="implementation">
+<h3>Jeannie Oakes (1985) : Educational Tracking and Inequality</h3>
 
-  <h2>School implementation</h2>
+<p>
+Oakes examines how differences in school resources, academic support, and educational opportunities contribute to inequality. Depending on the school they attend, students may graduate with very different levels of preparation for their futures. Providing a shared platform for financial literacy and career resources helps make essential information more accessible, regardless of a student's school or socioeconomic background.
+</p>
 
-  <div class="resource">
+</article>
 
-    <h3>How students can access NextStep</h3>
+<article class="resource">
 
-    <ol>
+<h3>Matthew Desmond (2023) : Structural Poverty</h3>
 
-      <li>
-        Counselors introduce the website during scheduled
-        school counseling appointments.
-      </li>
+<p>
+Desmond explains how poverty is influenced by economic conditions and institutional barriers rather than individual choices alone. Rising housing costs, limited employment opportunities, and unequal access to resources can make financial stability difficult. Beyond teaching students how to budget or save money, the website connects them with financial aid, employment opportunities, career training, and community assistance.
+</p>
 
-      <li>
-        Students complete an optional questionnaire about
-        their financial and career needs.
-      </li>
+</article>
 
-      <li>
-        Teachers connect the website's resources to
-        existing financial literacy instruction.
-      </li>
+<article class="resource">
 
-      <li>
-        Schools may incorporate personalized graduation
-        readiness plans into senior-year activities.
-      </li>
+<h3>Tyrone C. Howard (2024): Educational Equity</h3>
 
-      <li>
-        Graduates continue accessing resources without
-        needing a school account.
-      </li>
+<p>
+Howard emphasizes the role schools play in addressing inequality and creating meaningful opportunities for students. Access to information should not depend on which school a student attends or how much guidance they receive at home. Introducing the website through high school counseling appointments offers a practical way to connect students with resources that support their transition into adulthood. When students feel supported, they are motivated to continue their education, and / or have access to more opportunities to better their future.
+</p>
 
-    </ol>
+</article>
 
-    <h3>Proposed launch: 2027–2028</h3>
+<article class="resource">
 
-    <p>
-      California AB 2927 requires public high schools,
-      including charter schools, to offer a one-semester
-      personal finance course beginning in the 2027–2028
-      school year.
-    </p>
+<h3>Mikki Kendall (2020): Economic Security and Material Needs</h3>
 
-    <p>
-      Personal finance becomes a graduation requirement
-      beginning with the graduating class of 2031.
-    </p>
+<p>
+Kendall highlights how basic needs such as housing, food, and financial security are closely connected to broader issues of inequality. Students facing these challenges may have more immediate concerns than saving or building credit. Including resources for food assistance, housing support, and employment recognizes the different circumstances students face while preparing for their futures. CalFresh is the perfect example of a resource to support students with basic needs while continuing their education.
+</p>
 
-    <a
-      href="https://www.cde.ca.gov/ci/cr/cf/personalfinance.asp"
-      target="_blank"
-      rel="noopener noreferrer">
+</article>
 
-      California Department of Education →
+<article class="resource">
 
-    </a>
+<h3>Tara J. Yosso (2005): Community Cultural Wealth</h3>
 
-    <h3>Measuring participation</h3>
+<p>
+Yosso challenges the assumption that students from marginalized communities lack the knowledge or skills needed to succeed. Family experiences, cultural knowledge, language abilities, and community relationships are valuable strengths that students already have. The website shows these existing strengths while expanding access to additional educational, financial, and career opportunities throughout the East Los Angeles area.
+</p>
 
-    <p>
-      Proposed measures include voluntary student
-      surveys, counselor feedback, classroom participation
-      and anonymous resource usage statistics.
-    </p>
+</article>
 
-    <p>
-      This prototype does not collect participation data.
-      Schools and community partnerships have not yet
-      been confirmed.
-    </p>
+<article class="resource">
 
-  </div>
+<h3>Patricia Hill Collins : Intersectionality</h3>
+
+<p>
+Collins explores how race, class, and gender intersect and influence people's experiences and opportunities. Financial challenges, family responsibilities, language barriers, and differences in school community resources can overlap, creating additional obstacles for students. Offering a variety of resources and pathways allows students to find support that reflects their individual needs rather than assuming everyone enters adulthood with the same opportunities. Each student comes from different backgrounds and socioeconomic barriers, lifestyles, that make it very challenging to succeed.
+</p>
+
+</article>
+
+</div>
+
+<p class="small">
+Additional readings proposed in the project notes: Lorde, Elliott and Edwards. Full bibliographic details were not supplied. Research summaries reflect the project notes.
+</p>
 
 </section>
 
-<!-- RESEARCH FOUNDATIONS -->
+<section class="quick-panel" hidden="" id="quickstart">
 
-<section id="research">
+<span class="small">
+EAST LOS ANGELES · RECENT HIGH SCHOOL GRADUATES
+</span>
 
-  <h2>Research foundations</h2>
+<h2 tabindex="-1">Quick Start Guide</h2>
 
-  <p>
-    NextStep draws on course readings about educational
-    inequality, structural poverty, intersectionality
-    and community cultural wealth.
-  </p>
+<p>
+Just graduated? Start here, whether you plan to attend college, work, enter a trade or are still deciding. No questionnaire required. Focus on your basic needs first, then build financial stability at your own pace.
+</p>
 
-  <div class="cards">
+<div id="quick-details">
 
-    <article class="resource">
+<p aria-live="polite" class="small" id="quick-progress">
+0 of 9 completed
+</p>
 
-      <h3>Jeannie Oakes (1985)</h3>
+<div class="bar">
+<div class="fill" id="quick-fill" style="width:0%"></div>
+</div>
 
-      <strong>Educational tracking and inequality</strong>
+<article class="task">
 
-      <p>
-        Differences in school resources, academic support
-        and educational opportunities can leave students
-        with unequal levels of preparation.
-      </p>
+<input class="quick-check" id="quick-0" type="checkbox"/>
 
-      <p>
-        A shared financial literacy platform makes
-        essential information available regardless of
-        the school a student attends.
-      </p>
+<div>
 
-    </article>
+<label for="quick-0">
+1. Check food and healthcare benefits
+</label>
 
-    <article class="resource">
+<p>
+Apply for CalFresh (California’s SNAP program) and Medi-Cal (California’s Medicaid program) if eligible. Check whether you are already covered through your household; college students may have extra CalFresh requirements. BenefitsCal also screens for other assistance.
+</p>
 
-      <h3>Matthew Desmond (2023)</h3>
+<a href="https://benefitscal.com/" rel="noopener noreferrer" target="_blank">Apply through BenefitsCal →</a> ·
 
-      <strong>Structural poverty</strong>
+<a href="https://calfresh.dss.ca.gov/food/eligibility/index.html" rel="noopener noreferrer" target="_blank">CalFresh eligibility ↗</a> ·
 
-      <p>
-        Poverty is influenced by economic conditions
-        and institutional barriers rather than individual
-        choices alone.
-      </p>
+<a href="https://www.dhcs.ca.gov/services/medi-cal/" rel="noopener noreferrer" target="_blank">Medi-Cal ↗</a>
 
-      <p>
-        NextStep connects students with employment,
-        financial aid, career training and community
-        assistance alongside budgeting education.
-      </p>
+</div>
 
-    </article>
+</article>
 
-    <article class="resource">
+<article class="task">
 
-      <h3>Tyrone C. Howard (2024)</h3>
+<input class="quick-check" id="quick-1" type="checkbox"/>
 
-      <strong>Educational equity</strong>
+<div>
 
-      <p>
-        Schools can address unequal access to educational
-        resources and opportunities.
-      </p>
+<label for="quick-1">
+2. Get help with essentials before borrowing
+</label>
 
-      <p>
-        Introducing NextStep during counseling appointments
-        provides students with information that may not
-        otherwise be available to them.
-      </p>
+<p>
+If you need food, housing, medical care or help paying bills, contact LA County DPSS or dial 211. Ask about emergency food assistance and local programs.
+</p>
 
-    </article>
+<a href="https://dpss.lacounty.gov/en/resources/offices.html" rel="noopener noreferrer" target="_blank">Find a DPSS office →</a>
 
-    <article class="resource">
+</div>
 
-      <h3>Mikki Kendall (2020)</h3>
+</article>
 
-      <strong>Economic security and material needs</strong>
+<article class="task">
 
-      <p>
-        Food, housing and financial security are closely
-        connected to broader experiences of inequality.
-      </p>
+<input class="quick-check" id="quick-2" type="checkbox"/>
 
-      <p>
-        Students facing financial hardship may need
-        immediate assistance before they can focus
-        on saving or building credit.
-      </p>
+<div>
 
-    </article>
+<label for="quick-2">
+3. Avoid unnecessary loans
+</label>
 
-    <article class="resource">
+<p>
+Do not borrow just because you qualify. For education, use grants, scholarships and eligible aid first. If borrowing is necessary, compare interest rates, fees, total repayment and federal loan options before private loans. Avoid payday loans and unnecessary buy-now-pay-later purchases.
+</p>
 
-      <h3>Tara J. Yosso (2005)</h3>
+<a href="https://www.consumerfinance.gov/paying-for-college/choose-a-student-loan/" rel="noopener noreferrer" target="_blank">Understand borrowing →</a>
 
-      <strong>Community cultural wealth</strong>
+</div>
 
-      <p>
-        Students from marginalized communities bring
-        valuable cultural knowledge, language abilities,
-        family experiences and community relationships.
-      </p>
+</article>
 
-      <p>
-        NextStep recognizes these existing strengths
-        while expanding access to additional educational,
-        financial and career opportunities.
-      </p>
+<article class="task">
 
-    </article>
+<input class="quick-check" id="quick-3" type="checkbox"/>
 
-    <article class="resource">
+<div>
 
-      <h3>Patricia Hill Collins</h3>
+<label for="quick-3">
+4. Open a safe, low-cost bank account
+</label>
 
-      <strong>Intersectionality</strong>
+<p>
+Choose an FDIC-insured bank or federally insured credit union with no monthly fee or minimum balance requirement. Use checking for bills and savings for emergencies. If under 18, check account requirements.
+</p>
 
-      <p>
-        Race, class and gender intersect in shaping
-        students' experiences and opportunities.
-      </p>
+<a href="https://www.consumerfinance.gov/consumer-tools/bank-accounts/" rel="noopener noreferrer" target="_blank">Compare bank accounts →</a>
 
-      <p>
-        Personalized pathways recognize that financial
-        circumstances, family responsibilities and
-        barriers to education differ between students.
-      </p>
+</div>
 
-    </article>
+</article>
 
-  </div>
+<article class="task">
 
-  <p class="small">
-    Research summaries are based on the project notes.
-    Additional proposed readings include Lorde, Elliott
-    and Edwards. Full bibliographic information for
-    these readings remains to be established.
-  </p>
+<input class="quick-check" id="quick-4" type="checkbox"/>
 
-</section>
+<div>
 
-<!-- QUICK START GUIDE -->
-<!-- LOCATED AT THE BOTTOM AND HIDDEN BY DEFAULT -->
+<label for="quick-4">
+5. Use credit cards carefully
+</label>
 
-<section id="quickstart" class="quick-panel" hidden>
+<p>
+You do not need a credit card to start adulthood. If eligible and ready, choose one with no annual fee, spend only what you can pay back, and pay the full statement balance by the due date. Avoid cash advances and carrying a balance just to build credit.
+</p>
 
-  <div class="panel-heading">
+<a href="https://www.consumerfinance.gov/consumer-tools/credit-cards/" rel="noopener noreferrer" target="_blank">Learn about credit →</a>
 
-    <div>
+</div>
 
-      <div class="tag">YOUR FIRST STEPS AFTER HIGH SCHOOL</div>
+</article>
 
-      <h2 tabindex="-1">
-        Quick Start Guide
-      </h2>
+<article class="task">
 
-    </div>
+<input class="quick-check" id="quick-5" type="checkbox"/>
 
-    <button
-      class="close-button"
-      id="quick-close-top"
-      type="button">
+<div>
 
-      Close ✕
+<label for="quick-5">
+6. Make a budget and build emergency savings
+</label>
 
-    </button>
+<p>
+Write down your monthly take-home pay and essential expenses: housing, food, transportation, phone and healthcare. Set aside what you can, even a small amount, before nonessential spending. If essentials exceed income, seek assistance rather than blaming yourself.
+</p>
 
-  </div>
+<a href="#budget">Use the budget calculator →</a>
 
-  <p>
-    Just graduated from high school in East Los Angeles?
-    Whether you're going to college, starting a job,
-    pursuing a trade or still deciding, these are
-    essential financial steps to consider.
-  </p>
+</div>
 
-  <p>
-    You do not need to complete the questionnaire
-    to use this guide.
-  </p>
+</article>
 
-  <div id="quick-progress" class="small" aria-live="polite">
-    0 steps completed
-  </div>
+<article class="task">
 
-  <div class="bar">
-    <div class="fill" id="quick-fill" style="width:0%"></div>
-  </div>
+<input class="quick-check" id="quick-6" type="checkbox"/>
 
-  <div id="quick-tasks"></div>
+<div>
 
-  <button class="back" id="quick-reset" type="button">
-    Reset checklist
-  </button>
+<label for="quick-6">
+7. Find income and local career support
+</label>
 
-  <div class="help-box">
+<p>
+Whether you are attending college or not, explore age-appropriate paid work, internships and apprenticeships. LA County Youth@Work and America’s Job Centers of California can help with résumés, job searches and training. Eligibility varies.
+</p>
 
-    <h3>Need help applying for assistance?</h3>
+<a href="https://www.ajcc.lacounty.gov/ajcc" rel="noopener noreferrer" target="_blank">Find local job support →</a>
 
-    <p>
-      Contact the Los Angeles County Department of
-      Public Social Services for help with applications
-      and eligibility.
-    </p>
+</div>
 
-    <p>
-      <strong>LA County DPSS:</strong>
-      <a href="tel:8666133777">866-613-3777</a>
-    </p>
+</article>
 
-    <p>
-      <strong>Local community assistance:</strong>
-      <a href="tel:211">Dial 211</a>
-    </p>
+<article class="task">
 
-    <p>
-      <a
-        href="https://dpss.lacounty.gov/"
-        target="_blank"
-        rel="noopener noreferrer">
+<input class="quick-check" id="quick-7" type="checkbox"/>
 
-        Visit LA County DPSS →
+<div>
 
-      </a>
-    </p>
+<label for="quick-7">
+8. Check free education and training money
+</label>
 
-    <p>
-      <a
-        href="https://211la.org/"
-        target="_blank"
-        rel="noopener noreferrer">
+<p>
+If you are considering college or eligible career training, check CalKIDS and the appropriate FAFSA or California Dream Act application. Compare costs before enrolling and ask a counselor about free or paid training.
+</p>
 
-        Find local assistance through 211 LA →
+<a href="https://calkids.org/" rel="noopener noreferrer" target="_blank">Check CalKIDS →</a>
 
-      </a>
-    </p>
+</div>
 
-  </div>
+</article>
 
-  <p class="small">
-    Benefits and financial products have eligibility
-    requirements. CalFresh is California's SNAP program.
-    Medi-Cal is California's Medicaid program. Medicare
-    is a separate program generally intended for older
-    adults and certain people with disabilities.
-  </p>
+<article class="task">
 
-  <button class="primary" id="quick-close" type="button">
-    Close Quick Start Guide ↑
-  </button>
+<input class="quick-check" id="quick-8" type="checkbox"/>
+
+<div>
+
+<label for="quick-8">
+9. Protect your money and personal information
+</label>
+
+<p>
+Never pay an upfront fee to get a job or public benefit. Do not share passwords, banking codes or Social Security numbers with unsolicited callers or messages. Use official websites and check your credit reports when appropriate.
+</p>
+
+<a href="https://www.annualcreditreport.com/" rel="noopener noreferrer" target="_blank">Official credit report site →</a>
+
+</div>
+
+</article>
+
+<p>
+
+<strong>Need help applying?</strong>
+
+Call LA County DPSS at
+<a href="tel:8666133777">866-613-3777</a>
+
+or visit
+<a href="https://211la.org/" rel="noopener noreferrer" target="_blank">211 LA</a>.
+
+Ask about language assistance or accessible services. For college aid, visit
+
+<a href="https://www.csac.ca.gov/" rel="noopener noreferrer" target="_blank">California Student Aid Commission</a>.
+
+</p>
+
+<p class="small">
+Benefits depend on eligibility. Medicare is a separate federal program, generally for older adults and certain people with disabilities; Medi-Cal is the relevant program to check for most low-income young Californians. Checklist progress is not stored.
+</p>
+
+<button class="back" id="quick-reset" type="button">
+Reset checklist
+</button>
+
+</div>
+
+<button class="primary" id="quick-close" type="button">
+Close Quick Start Guide ↑
+</button>
 
 </section>
 
@@ -1116,1431 +706,565 @@ footer {
 
 <footer>
 
-  <h2>Equal access to financial education</h2>
+<h2>Equal access to financial education</h2>
 
-  <p>
-    NextStep is designed to supplement school counseling
-    and financial literacy classes, bringing free
-    resources together for students across different
-    racial, economic and geographic backgrounds.
-  </p>
+<p>
+NextStep is designed to supplement school counseling and financial literacy classes, bringing free resources together for students across different racial, economic and geographic backgrounds.
+</p>
 
-  <p class="small">
-    Proposed launch: 2027–2028 school year.
-    Educational prototype. No account required.
-    Questionnaire answers and checklist progress stay
-    on this page and are not submitted or saved.
-    Public benefit eligibility varies.
-  </p>
-
-  <a href="#page-top">Back to top ↑</a>
+<p class="small">
+Proposed launch: 2027–2028 school year. Educational prototype. Eligibility for public benefits and financial products varies. Answers stay on this page and are not submitted or saved.
+</p>
 
 </footer>
 
 <script>
 
-/* ======================================
-   QUICK START GUIDE
-====================================== */
+const questions = [
 
-const quickTasks = [
+[
+'What are your plans after high school?',
+[
+['college','Going to college'],
+['work','Entering the workforce'],
+['trade','Trade school or apprenticeship'],
+['unsure','I’m still deciding']
+]
+],
 
-  [
-    "Apply for CalFresh (SNAP) if eligible",
-    "CalFresh provides eligible California residents with money to purchase groceries. Check your eligibility and apply if you qualify. College students may have additional eligibility requirements.",
-    "https://benefitscal.com/",
-    "Apply for CalFresh"
-  ],
+[
+'What grade are you in?',
+[
+['9','9th grade'],
+['10','10th grade'],
+['11','11th grade'],
+['12','12th grade'],
+['grad','Already graduated']
+]
+],
 
-  [
-    "Check your eligibility for Medi-Cal",
-    "Healthcare can be expensive without insurance. Medi-Cal provides free or low-cost healthcare coverage to eligible California residents. Make sure you understand your coverage after graduation.",
-    "https://www.dhcs.ca.gov/services/medi-cal/",
-    "Learn about Medi-Cal"
-  ],
+[
+'Will you have financial support from your family?',
+[
+['full','Yes, for most expenses'],
+['some','Some support'],
+['none','No, I will support myself'],
+['unknown','Not sure or prefer not to answer']
+]
+],
 
-  [
-    "Explore additional government assistance",
-    "If you are struggling with food, housing, healthcare or essential living expenses, explore available public assistance and community resources before taking on debt.",
-    "https://dpss.lacounty.gov/",
-    "Explore LA County assistance programs"
-  ],
+[
+'Do you currently have a source of income?',
+[
+['yes','Yes'],
+['no','No, I need a job']
+]
+],
 
-  [
-    "Avoid unnecessary loans",
-    "Do not borrow money simply because you qualify for a loan. Understand interest rates, fees and the total amount you will have to repay. Use grants and scholarships before borrowing for education. Avoid payday loans and unnecessary buy-now-pay-later purchases.",
-    "https://www.consumerfinance.gov/consumer-tools/",
-    "Learn about responsible borrowing"
-  ],
+[
+'Where do you plan to live?',
+[
+['home','With family'],
+['away','On my own or with roommates'],
+['dorm','Student housing'],
+['unknown','Not sure']
+]
+],
 
-  [
-    "Open a no-fee checking and savings account",
-    "Choose an insured bank or credit union that offers accounts without monthly maintenance fees or minimum balance requirements. A checking account helps you manage everyday expenses, while a savings account helps you set money aside. Students under 18 may need a parent or guardian.",
-    "https://www.consumerfinance.gov/consumer-tools/bank-accounts/",
-    "Learn about bank accounts"
-  ],
+[
+'Where do you live?',
+[
+['east','East Los Angeles'],
+['ca','Elsewhere in California'],
+['us','Another U.S. state']
+]
+],
 
-  [
-    "Use credit cards responsibly",
-    "You do not need a credit card immediately. When eligible and financially ready, consider a card with no annual fee. Never spend more than you can afford to repay. Pay your full statement balance by the due date. You do not need to carry a balance or pay interest to build credit.",
-    "https://www.consumerfinance.gov/consumer-tools/credit-cards/",
-    "Learn about credit cards"
-  ],
-
-  [
-    "Create a monthly budget",
-    "Know how much money you receive and how much you spend. Prioritize rent, food, transportation, healthcare and essential bills before unnecessary purchases. Avoid spending more than you earn.",
-    "#budget",
-    "Use our budget calculator"
-  ],
-
-  [
-    "Build an emergency fund",
-    "Set aside whatever amount you can reasonably afford for unexpected expenses. Start small if necessary. If your income does not cover your essential expenses, seek assistance rather than feeling pressured to save.",
-    "https://www.consumerfinance.gov/consumer-tools/",
-    "Explore saving resources"
-  ],
-
-  [
-    "Find a reliable source of income",
-    "Explore local employment, paid internships and apprenticeships. LA County Youth@Work offers eligible young people ages 14–24 access to paid work experience. Career centers can also help you prepare a résumé and search for jobs.",
-    "https://www.ajcc.lacounty.gov/job-seekers/population-specific-placement-services/youth-work-ages-14-24",
-    "Explore LA County Youth@Work"
-  ],
-
-  [
-    "Understand your paycheck and taxes",
-    "Your hourly wage or salary is not the same as the amount you receive after taxes and deductions. Review your paystub and learn how much money you actually take home before planning your spending.",
-    "https://www.irs.gov/individuals",
-    "Learn about taxes"
-  ],
-
-  [
-    "Check for free education and training money",
-    "Check your eligibility for CalKIDS, scholarships, grants, financial aid and paid career training. You may have access to education funding that does not require repayment.",
-    "https://calkids.org/",
-    "Check CalKIDS eligibility"
-  ],
-
-  [
-    "Protect yourself from financial scams",
-    "Avoid jobs that require upfront payments. Never share banking passwords or verification codes with unsolicited callers. Use official websites when applying for financial assistance and government benefits.",
-    "https://consumer.ftc.gov/",
-    "Learn how to avoid scams"
-  ],
-
-  [
-    "Check your credit reports",
-    "Once you have a credit history, review your credit reports for inaccurate information or accounts you do not recognize. Use the authorized official website to access your reports for free.",
-    "https://www.annualcreditreport.com/",
-    "Access free credit reports"
-  ]
+[
+'What would you most like help with?',
+[
+['saving','Saving money and banking'],
+['aid','Financial aid'],
+['job','Finding employment'],
+['career','Career exploration'],
+['needs','Basic living expenses'],
+['skip','Not sure / skip']
+]
+]
 
 ];
 
-function escapeText(value) {
+let answers = [], step = 0;
 
-  const div = document.createElement("div");
+const screen = document.getElementById('screen');
 
-  div.textContent = value;
+const item = (a,b,c) => [a,b,c];
 
-  return div.innerHTML;
+function render(){
+
+document.getElementById('trail').innerHTML = answers.map(a =>
+'<span class="crumb">'+a[1]+'</span>'
+).join('');
+
+['college','work','trade','unsure'].forEach(x =>
+document.getElementById(x).classList.toggle(
+'active',
+answers[0]?.[0]===x
+)
+);
+
+if(step===questions.length){
+result();
+return;
+}
+
+let [q,opts] = questions[step];
+
+if(step===4 && answers[0][0]==='work'){
+opts=opts.filter(o=>o[0]!=='dorm');
+}
+
+screen.innerHTML =
+'<div class="small">QUESTION '+(step+1)+' OF '+questions.length+'</div>'+
+'<div class="bar"><div class="fill" style="width:'+step/questions.length*100+'%"></div></div>'+
+'<h2>'+q+'</h2>'+
+opts.map((o,i)=>
+'<button class="option" data-i="'+i+'">'+o[1]+'</button>'
+).join('')+
+(step?'<button class="back" id="back">← Previous question</button>':'');
+
+screen.querySelectorAll('.option').forEach(b=>
+b.onclick=()=>{
+answers.push(opts[+b.dataset.i]);
+step++;
+render();
+}
+);
+
+if(step){
+document.getElementById('back').onclick=back;
+}
 
 }
 
-function makeTask(task, index, prefix) {
+function back(){
+answers.pop();
+step--;
+render();
+}
 
-  const [title, description, url, linkText] = task;
+function result(){
 
-  return `
+let [path,grade,support,income,home,region,need] =
+answers.map(a=>a[0]),
 
-    <article class="task">
+young=['9','10','11'].includes(grade),
 
-      <input
-        type="checkbox"
-        id="${prefix}-${index}"
-        class="${prefix}-check">
+t=[];
 
-      <div>
+t.push(
 
-        <label for="${prefix}-${index}">
-          <strong>${escapeText(title)}</strong>
-        </label>
+item(
+'Check eligibility for assistance',
+'Explore food, healthcare and housing support. College students may face special SNAP eligibility rules.',
+region!=='us'
+?'https://benefitscal.com/'
+:'https://www.usa.gov/benefits'
+)
 
-        <p>${escapeText(description)}</p>
+);
 
-        ${url ? `
+if(path==='college'){
 
-          <a
-            href="${url}"
-            ${url.startsWith("#") ? "" :
-              'target="_blank" rel="noopener noreferrer"'}>
+t.push(
 
-            ${escapeText(linkText || "Access free resource")} →
+item(
+'Prepare for financial aid',
+young
+?'Learn about FAFSA before senior year.'
+:'Complete FAFSA if eligible and compare grants, scholarships and loans.',
+'https://studentaid.gov/'
+),
 
-          </a>
+item(
+'Compare college costs',
+'Calculate tuition, fees, transportation and housing after aid.',
+'https://collegescorecard.ed.gov/'
+),
 
-        ` : ""}
+item(
+'Focus on your studies',
+'Use academic advising, tutoring and campus support.',
+'https://www.ed.gov/'
+),
 
-      </div>
+item(
+'Find hands-on experience',
+'Explore internships, research and eligible work-study opportunities.',
+'https://www.careeronestop.org/'
+)
 
-    </article>
+);
 
-  `;
+}else if(path==='work'){
+
+t.push(
+
+item(
+'Find an entry-level job',
+young
+?'Explore age-appropriate work and prepare a résumé.'
+:'Find a source of income while exploring longer-term careers.',
+region!=='us'
+?'https://www.caljobs.ca.gov/'
+:'https://www.careeronestop.org/'
+),
+
+item(
+'Explore career training',
+'Compare paid apprenticeships, trade schools and certifications.',
+'https://www.apprenticeship.gov/'
+),
+
+item(
+'Understand your paycheck',
+'Learn about take-home pay, taxes and workplace rights.',
+'https://www.dol.gov/agencies/whd'
+)
+
+);
+
+}else if(path==='trade'){
+
+t.push(
+
+item(
+'Explore registered apprenticeships',
+'Compare pay, program length, entry requirements and recognized credentials.',
+'https://www.apprenticeship.gov/'
+),
+
+item(
+'Compare trade school costs',
+'Check fees, certificates and job outcomes with your counselor before enrolling.',
+'https://www.californiacolleges.edu/'
+),
+
+item(
+'Find paid experience',
+'Explore local youth employment and training.',
+'https://www.ajcc.lacounty.gov/job-seekers/population-specific-placement-services/youth-work-ages-14-24'
+)
+
+);
+
+}else{
+
+t.push(
+
+item(
+'Explore your interests',
+'Compare career options and their education requirements.',
+'https://www.mynextmove.org/'
+),
+
+item(
+'Compare pathways',
+'Consider college costs and paid career training.',
+'https://www.careeronestop.org/'
+)
+
+);
 
 }
 
-document.getElementById("quick-tasks").innerHTML =
+if(income==='no' && path!=='work'){
 
-  quickTasks.map((task, index) =>
+t.push(
 
-    makeTask(task, index, "quick")
+item(
+'Find income',
+'Explore age-appropriate part-time jobs or eligible campus employment.',
+'https://www.careeronestop.org/'
+)
 
-  ).join("");
-
-const quickChecks = [
-
-  ...document.querySelectorAll(".quick-check")
-
-];
-
-function quickProgress() {
-
-  const completed = quickChecks.filter(
-    checkbox => checkbox.checked
-  ).length;
-
-  document.getElementById("quick-progress").textContent =
-
-    `${completed} of ${quickChecks.length} steps completed`;
-
-  document.getElementById("quick-fill").style.width =
-
-    `${completed / quickChecks.length * 100}%`;
+);
 
 }
 
-quickChecks.forEach(checkbox => {
+if(support!=='full'){
 
-  checkbox.addEventListener("change", quickProgress);
+t.push(
 
-});
+item(
+'Plan for financial independence',
+'Identify essential costs and local support before taking on debt.',
+'https://www.211.org/'
+)
 
-document.getElementById("quick-reset").onclick = () => {
+);
 
-  quickChecks.forEach(checkbox => {
+}
 
-    checkbox.checked = false;
+t.push(
 
-  });
+item(
+'Open a no-fee bank account',
+'Compare insured accounts without monthly fees or minimum balances. Minors may need a parent or guardian.',
+'https://www.consumerfinance.gov/consumer-tools/bank-accounts/'
+),
 
-  quickProgress();
+item(
+'Build credit responsibly',
+'When eligible, consider a no-annual-fee card. Spend only what you can repay and pay the statement balance in full each month.',
+'https://www.consumerfinance.gov/consumer-tools/credit-cards/'
+),
+
+item(
+'Make a monthly budget',
+home==='away'
+?'Prioritize rent, utilities, groceries and transportation.'
+:home==='dorm'
+?'Plan for housing, meal plans, books and personal expenses.'
+:'Track expenses and save for future independence.',
+'https://consumer.gov/managing-your-money/making-budget'
+),
+
+item(
+'Find accessible employment support',
+'Learn about workplace accommodations and free guidance.',
+'https://askjan.org/'
+)
+
+);
+
+if(region==='east'){
+
+t.push(
+
+item(
+'Connect with local employment services',
+'Explore LA County Youth@Work (ages 14–24; eligibility varies) and nearby AJCC services.',
+'https://www.ajcc.lacounty.gov/ajcc'
+)
+
+);
+
+}
+
+const priority = {
+
+saving:item(
+'Start saving',
+'Use free banking and saving lessons.',
+'https://www.fdic.gov/consumer-resource-center/teacher-online-resource-center'
+),
+
+aid:item(
+'Get help with financial aid',
+'Find a free California Cash for College workshop.',
+'https://cash4college.csac.ca.gov/'
+),
+
+job:item(
+'Find employment support',
+'Explore career centers and local job listings.',
+'https://www.careeronestop.org/'
+),
+
+career:item(
+'Explore career options',
+'Compare careers, education and training.',
+'https://www.mynextmove.org/'
+),
+
+needs:item(
+'Address immediate basic needs',
+'Find local food, housing and healthcare support.',
+'https://www.211.org/'
+)
 
 };
 
+if(priority[need]){
+t.unshift(priority[need]);
+}
+
+screen.innerHTML =
+
+'<div class="small">YOUR PERSONALIZED ROADMAP</div>'+
+
+'<h2>'+({
+
+college:'Your college financial plan',
+
+work:'Your financial independence plan',
+
+trade:'Your trade and apprenticeship plan',
+
+unsure:'Your career exploration plan'
+
+}[path])+'</h2>'+
+
+'<p>Complete these steps at your own pace.</p>'+
+
+'<div id="progress" class="small">0 of '+t.length+' completed</div>'+
+
+'<div class="bar"><div id="fill" class="fill" style="width:0%"></div></div>'+
+
+t.map((v,i)=>
+
+'<article class="task">'+
+
+'<input type="checkbox" aria-label="Complete '+v[0]+'">'+
+
+'<div><strong>'+v[0]+'</strong>'+
+
+'<p>'+v[1]+'</p>'+
+
+'<a href="'+v[2]+'" target="_blank" rel="noopener noreferrer">Access free resource ↗</a>'+
+
+'</div></article>'
+
+).join('')+
+
+'<button class="primary" id="restart">Start over</button>'+
+
+'<button class="back" id="back">Edit last answer</button>';
+
+screen.querySelectorAll('input').forEach(c=>
+
+c.onchange=()=>{
+
+let n=screen.querySelectorAll('input:checked').length;
+
+document.getElementById('progress').textContent =
+n+' of '+t.length+' completed';
+
+document.getElementById('fill').style.width =
+n/t.length*100+'%';
+
+}
+
+);
+
+document.getElementById('restart').onclick=()=>{
+
+answers=[];
+
+step=0;
+
+render();
+
+};
+
+document.getElementById('back').onclick=back;
+
+}
+
+render();
+
+document.querySelectorAll(".money").forEach(e=>
+
+e.addEventListener("input",()=>{
+
+let n=id=>Math.max(
+0,
+Number(document.getElementById(id).value)||0
+);
+
+document.getElementById("remaining").textContent =
+
+(
+n("earn")-
+["rent","food","travel","school","other"].reduce(
+(a,k)=>a+n(k),0
+)
+).toLocaleString("en-US",{
+style:"currency",
+currency:"USD"
+});
+
+})
+
+);
+
+const quickChecks=[
+...document.querySelectorAll('.quick-check')
+];
+
+function quickProgress(){
+
+const n=quickChecks.filter(c=>c.checked).length;
+
+document.getElementById('quick-progress').textContent =
+n+' of '+quickChecks.length+' completed';
+
+document.getElementById('quick-fill').style.width =
+(n/quickChecks.length*100)+'%';
+
+}
+
+quickChecks.forEach(c=>
+
+c.addEventListener('change',quickProgress)
+
+);
+
+document.getElementById('quick-reset').addEventListener(
+
+'click',
+
+()=>{
+
+quickChecks.forEach(c=>c.checked=false);
+
 quickProgress();
 
+}
 
-/* ======================================
-   OPEN AND CLOSE QUICK START GUIDE
-====================================== */
+);
 
-const guide = document.getElementById("quickstart");
+const guide=document.getElementById('quickstart'),
 
-const quickButton = document.getElementById("quick-link");
+quickButton=document.getElementById('quick-link');
 
-function openGuide() {
+function closeGuide(){
 
-  guide.hidden = false;
+guide.hidden=true;
 
-  quickButton.setAttribute("aria-expanded", "true");
+quickButton.setAttribute('aria-expanded','false');
 
-  guide.scrollIntoView({
+quickButton.focus();
 
-    behavior: window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches ? "auto" : "smooth",
-
-    block: "start"
-
-  });
-
-  guide.querySelector("h2").focus({
-
-    preventScroll: true
-
-  });
+quickButton.scrollIntoView({block:'center'});
 
 }
 
-function closeGuide() {
+quickButton.addEventListener('click',()=>{
 
-  guide.hidden = true;
+if(!guide.hidden){
 
-  quickButton.setAttribute("aria-expanded", "false");
+closeGuide();
 
-  quickButton.focus({
-
-    preventScroll: true
-
-  });
-
-  quickButton.scrollIntoView({
-
-    behavior: window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches ? "auto" : "smooth",
-
-    block: "center"
-
-  });
+return;
 
 }
 
-quickButton.addEventListener("click", () => {
+guide.hidden=false;
 
-  if (guide.hidden) {
+quickButton.setAttribute('aria-expanded','true');
 
-    openGuide();
+guide.scrollIntoView({block:'start'});
 
-  } else {
-
-    closeGuide();
-
-  }
+guide.querySelector('h2').focus({preventScroll:true});
 
 });
 
-document.getElementById("quick-close").onclick = closeGuide;
-
-document.getElementById("quick-close-top").onclick = closeGuide;
-
-
-/* ======================================
-   PERSONALIZED DECISION TREE
-====================================== */
-
-const questions = [
-
-  [
-    "What are your plans after high school?",
-    [
-      ["college", "Going to college"],
-      ["work", "Entering the workforce"],
-      ["trade", "Trade school or apprenticeship"],
-      ["unsure", "I'm still deciding"]
-    ]
-  ],
-
-  [
-    "What grade are you in?",
-    [
-      ["9", "9th grade"],
-      ["10", "10th grade"],
-      ["11", "11th grade"],
-      ["12", "12th grade"],
-      ["grad", "Already graduated"]
-    ]
-  ],
-
-  [
-    "Will you have financial support from your family?",
-    [
-      ["full", "Yes, for most expenses"],
-      ["some", "Some financial support"],
-      ["none", "I will be supporting myself"],
-      ["unknown", "Not sure / prefer not to answer"]
-    ]
-  ],
-
-  [
-    "Do you currently have a source of income?",
-    [
-      ["yes", "Yes"],
-      ["no", "No, I need a source of income"]
-    ]
-  ],
-
-  [
-    "Where do you plan to live?",
-    [
-      ["home", "With family"],
-      ["away", "On my own or with roommates"],
-      ["dorm", "Student housing"],
-      ["unknown", "I'm not sure yet"]
-    ]
-  ],
-
-  [
-    "Where do you currently live?",
-    [
-      ["east", "East Los Angeles"],
-      ["ca", "Elsewhere in California"],
-      ["us", "Another U.S. state"]
-    ]
-  ],
-
-  [
-    "What would you most like help with?",
-    [
-      ["saving", "Saving money and banking"],
-      ["aid", "Financial aid"],
-      ["job", "Finding employment"],
-      ["career", "Career exploration"],
-      ["needs", "Basic living expenses"],
-      ["skip", "Not sure / skip"]
-    ]
-  ]
-
-];
-
-let answers = [];
-
-let step = 0;
-
-const screen = document.getElementById("screen");
-
-function renderQuestion() {
-
-  document.getElementById("trail").innerHTML =
-
-    answers.map(answer => `
-
-      <span class="crumb">
-        ${escapeText(answer[1])}
-      </span>
-
-    `).join("");
-
-  ["college", "work", "trade", "unsure"].forEach(path => {
-
-    document.getElementById(path).classList.toggle(
-
-      "active",
-
-      answers[0]?.[0] === path
-
-    );
-
-  });
-
-  if (step === questions.length) {
-
-    showResults();
-
-    return;
-
-  }
-
-  let [question, options] = questions[step];
-
-  if (step === 4 && answers[0]?.[0] === "work") {
-
-    options = options.filter(option => option[0] !== "dorm");
-
-  }
-
-  screen.innerHTML = `
-
-    <div class="small">
-      QUESTION ${step + 1} OF ${questions.length}
-    </div>
-
-    <div class="bar">
-
-      <div
-        class="fill"
-        style="width:${step / questions.length * 100}%">
-      </div>
-
-    </div>
-
-    <h2>${question}</h2>
-
-    ${options.map((option, index) => `
-
-      <button class="option" data-index="${index}">
-        ${escapeText(option[1])}
-      </button>
-
-    `).join("")}
-
-    ${step > 0 ? `
-
-      <button class="back" id="previous">
-        ← Previous question
-      </button>
-
-    ` : ""}
-
-  `;
-
-  screen.querySelectorAll(".option").forEach(button => {
-
-    button.onclick = () => {
-
-      answers.push(options[Number(button.dataset.index)]);
-
-      step++;
-
-      renderQuestion();
-
-    };
-
-  });
-
-  if (step > 0) {
-
-    document.getElementById("previous").onclick = goBack;
-
-  }
-
-}
-
-function goBack() {
-
-  answers.pop();
-
-  step--;
-
-  renderQuestion();
-
-}
-
-
-/* CLICKABLE TREE BRANCHES */
-
-document.querySelectorAll("[data-path]").forEach(button => {
-
-  button.onclick = () => {
-
-    const path = button.dataset.path;
-
-    const selected = questions[0][1].find(
-
-      option => option[0] === path
-
-    );
-
-    answers = [selected];
-
-    step = 1;
-
-    renderQuestion();
-
-  };
-
-});
-
-
-/* ======================================
-   PERSONALIZED FINANCIAL RECOMMENDATIONS
-====================================== */
-
-function showResults() {
-
-  const [
-
-    path,
-    grade,
-    support,
-    income,
-    housing,
-    region,
-    need
-
-  ] = answers.map(answer => answer[0]);
-
-  const youngerStudent =
-
-    ["9", "10", "11"].includes(grade);
-
-  const tasks = [];
-
-  const add = (title, description, url) => {
-
-    tasks.push([title, description, url]);
-
-  };
-
-  const benefitsURL = region === "us"
-
-    ? "https://www.usa.gov/benefits"
-
-    : "https://benefitscal.com/";
-
-  const jobsURL = region === "east"
-
-    ? "https://www.ajcc.lacounty.gov/ajcc"
-
-    : "https://www.careeronestop.org/";
-
-  add(
-
-    "Check your eligibility for public assistance",
-
-    region === "us"
-
-      ? "Explore SNAP, Medicaid and other public assistance programs available in your state."
-
-      : "Check eligibility for CalFresh, Medi-Cal and other assistance through BenefitsCal. College students may have special CalFresh eligibility requirements.",
-
-    benefitsURL
-
-  );
-
-
-  /* COLLEGE PATHWAY */
-
-  if (path === "college") {
-
-    add(
-
-      "Complete the appropriate financial aid application",
-
-      youngerStudent
-
-        ? "Learn how financial aid works before your senior year."
-
-        : "Complete the FAFSA or California Dream Act Application, depending on your eligibility. Explore grants and scholarships before borrowing.",
-
-      "https://studentaid.gov/"
-
-    );
-
-    if (region !== "us") {
-
-      add(
-
-        "Attend a free financial aid workshop",
-
-        "California Cash for College offers help with financial aid applications.",
-
-        "https://cash4college.csac.ca.gov/"
-
-      );
-
-      add(
-
-        "Explore California financial aid",
-
-        "Review state grants and California Dream Act eligibility.",
-
-        "https://www.csac.ca.gov/"
-
-      );
-
-    }
-
-    add(
-
-      "Compare the actual cost of college",
-
-      "Compare tuition, fees, transportation, housing and financial aid before selecting a college.",
-
-      "https://collegescorecard.ed.gov/"
-
-    );
-
-    add(
-
-      "Avoid unnecessary student debt",
-
-      "Use grants and scholarships first. Only borrow what you need and understand the repayment requirements.",
-
-      "https://studentaid.gov/understand-aid/types/loans"
-
-    );
-
-    add(
-
-      "Focus on your academic success",
-
-      "Use tutoring, academic advising, office hours and available campus support services.",
-
-      null
-
-    );
-
-    add(
-
-      "Gain hands-on experience in your field",
-
-      "Look for internships, research opportunities, campus employment and eligible work-study programs.",
-
-      "https://www.careeronestop.org/"
-
-    );
-
-    add(
-
-      "Explore campus basic-needs resources",
-
-      "Ask your college about food pantries, emergency grants, housing assistance and transportation support.",
-
-      null
-
-    );
-
-  }
-
-
-  /* WORKFORCE PATHWAY */
-
-  if (path === "work") {
-
-    add(
-
-      "Find a source of income",
-
-      youngerStudent
-
-        ? "Explore age-appropriate employment and begin preparing your résumé."
-
-        : "Find entry-level employment while exploring long-term career options. A short-term job can help provide income while you decide on your next step.",
-
-      jobsURL
-
-    );
-
-    add(
-
-      "Create a résumé",
-
-      "Include your education, volunteering, school activities, language abilities and any work experience.",
-
-      "https://www.careeronestop.org/"
-
-    );
-
-    add(
-
-      "Understand your paycheck",
-
-      "Learn about hourly wages, taxes, take-home income, employee benefits and workplace rights.",
-
-      "https://www.dol.gov/agencies/whd"
-
-    );
-
-    add(
-
-      "Explore long-term career development",
-
-      "Compare advancement opportunities, professional certifications, apprenticeships and further education.",
-
-      "https://www.apprenticeship.gov/"
-
-    );
-
-  }
-
-
-  /* TRADE SCHOOL / APPRENTICESHIP PATHWAY */
-
-  if (path === "trade") {
-
-    add(
-
-      "Explore registered apprenticeships",
-
-      "Compare pay, program length, entry requirements and recognized credentials.",
-
-      "https://www.apprenticeship.gov/"
-
-    );
-
-    add(
-
-      "Compare trade school costs",
-
-      "Before enrolling, compare tuition, equipment costs, completion rates and recognized certifications.",
-
-      "https://www.careeronestop.org/"
-
-    );
-
-    add(
-
-      "Find paid training opportunities",
-
-      "Explore programs that allow you to earn money while developing professional skills.",
-
-      jobsURL
-
-    );
-
-    add(
-
-      "Verify the program before paying",
-
-      "Speak with a career counselor about whether the program offers recognized credentials and realistic employment opportunities.",
-
-      "https://www.careeronestop.org/"
-
-    );
-
-  }
-
-
-  /* UNDECIDED PATHWAY */
-
-  if (path === "unsure") {
-
-    add(
-
-      "Explore your career interests",
-
-      "Identify occupations that match your interests, abilities and financial goals.",
-
-      "https://www.mynextmove.org/"
-
-    );
-
-    add(
-
-      "Compare all available pathways",
-
-      "Compare college, direct employment and paid apprenticeships. Consider costs, income and long-term career opportunities.",
-
-      "https://www.careeronestop.org/"
-
-    );
-
-    add(
-
-      "Meet with a school or career counselor",
-
-      "Discuss your options without feeling pressured to choose a permanent career immediately.",
-
-      jobsURL
-
-    );
-
-    add(
-
-      "Set a short-term financial goal",
-
-      "Choose one realistic goal for the next three months and revisit your plans as your circumstances change.",
-
-      "#budget"
-
-    );
-
-  }
-
-
-  /* ADDITIONAL PERSONALIZED ADVICE */
-
-  if (income === "no" && path !== "work") {
-
-    add(
-
-      "Find a source of income",
-
-      "Explore age-appropriate part-time employment, paid internships or eligible campus employment programs.",
-
-      jobsURL
-
-    );
-
-  }
-
-  if (support !== "full") {
-
-    add(
-
-      "Prepare for financial independence",
-
-      "Prioritize food, housing, transportation and healthcare. Explore community assistance before taking on debt.",
-
-      region === "east"
-
-        ? "https://211la.org/"
-
-        : "https://www.211.org/"
-
-    );
-
-  }
-
-  add(
-
-    "Open an insured no-fee bank account",
-
-    "Compare checking and savings accounts without monthly fees or minimum balance requirements. Minors may need an adult to help open an account.",
-
-    "https://www.consumerfinance.gov/consumer-tools/bank-accounts/"
-
-  );
-
-  add(
-
-    "Build credit responsibly",
-
-    "When eligible and financially ready, consider a no-annual-fee credit card. Spend only what you can repay and pay the full statement balance each month.",
-
-    "https://www.consumerfinance.gov/consumer-tools/credit-cards/"
-
-  );
-
-  add(
-
-    "Create a monthly budget",
-
-    housing === "away"
-
-      ? "Prioritize rent, utilities, groceries, transportation and emergency savings."
-
-      : housing === "dorm"
-
-      ? "Budget for student housing, meal plans, textbooks and personal expenses."
-
-      : "Track your expenses and set aside money for future independence.",
-
-    "#budget"
-
-  );
-
-  if (region === "east") {
-
-    add(
-
-      "Connect with East LA employment services",
-
-      "Explore LA County Youth@Work and America's Job Centers of California for youth employment, training and career counseling.",
-
-      "https://www.ajcc.lacounty.gov/ajcc"
-
-    );
-
-  }
-
-  add(
-
-    "Explore workplace accessibility and accommodations",
-
-    "Learn about workplace accommodations and employment support for people with disabilities.",
-
-    "https://askjan.org/"
-
-  );
-
-
-  /* PRIORITIZE THE STUDENT'S MAIN CONCERN */
-
-  const priorities = {
-
-    saving: [
-
-      "Start with saving and banking",
-
-      "Learn how to manage your income and build savings.",
-
-      "https://www.fdic.gov/consumer-resource-center/teacher-online-resource-center"
-
-    ],
-
-    aid: [
-
-      "Get help with financial aid",
-
-      "Find financial aid application guidance and grants.",
-
-      region === "us"
-
-        ? "https://studentaid.gov/"
-
-        : "https://cash4college.csac.ca.gov/"
-
-    ],
-
-    job: [
-
-      "Prioritize your job search",
-
-      "Connect with employment services and career centers.",
-
-      jobsURL
-
-    ],
-
-    career: [
-
-      "Explore career options",
-
-      "Compare careers and educational requirements.",
-
-      "https://www.mynextmove.org/"
-
-    ],
-
-    needs: [
-
-      "Address immediate basic needs",
-
-      "Find food, housing, healthcare and other essential assistance.",
-
-      region === "east"
-
-        ? "https://211la.org/"
-
-        : "https://www.211.org/"
-
-    ]
-
-  };
-
-  if (priorities[need]) {
-
-    tasks.unshift(priorities[need]);
-
-  }
-
-  const titles = {
-
-    college: "Your college financial plan",
-
-    work: "Your financial independence plan",
-
-    trade: "Your trade and apprenticeship plan",
-
-    unsure: "Your career exploration plan"
-
-  };
-
-  screen.innerHTML = `
-
-    <div class="tag">
-      YOUR PERSONALIZED ROADMAP
-    </div>
-
-    <h2>${titles[path]}</h2>
-
-    <p>
-      Based on your answers, here are the steps you
-      can take to prepare for your future.
-      Complete them at your own pace.
-    </p>
-
-    <div class="small" id="path-progress">
-      0 of ${tasks.length} steps completed
-    </div>
-
-    <div class="bar">
-
-      <div
-        class="fill"
-        id="path-fill"
-        style="width:0%">
-      </div>
-
-    </div>
-
-    ${tasks.map((task, index) =>
-
-      makeTask(task, index, "path")
-
-    ).join("")}
-
-    <button class="primary" id="restart">
-      Start over
-    </button>
-
-    <button class="back" id="edit-answer">
-      Edit last answer
-    </button>
-
-  `;
-
-  screen.querySelectorAll(".path-check").forEach(input => {
-
-    input.onchange = () => {
-
-      const completed =
-
-        screen.querySelectorAll(".path-check:checked").length;
-
-      document.getElementById("path-progress").textContent =
-
-        `${completed} of ${tasks.length} steps completed`;
-
-      document.getElementById("path-fill").style.width =
-
-        `${completed / tasks.length * 100}%`;
-
-    };
-
-  });
-
-  document.getElementById("restart").onclick = () => {
-
-    answers = [];
-
-    step = 0;
-
-    renderQuestion();
-
-  };
-
-  document.getElementById("edit-answer").onclick = goBack;
-
-}
-
-renderQuestion();
-
-
-/* ======================================
-   BUDGET CALCULATOR
-====================================== */
-
-function updateBudget() {
-
-  const value = id => Math.max(
-
-    0,
-
-    Number(document.getElementById(id).value) || 0
-
-  );
-
-  const income = value("earn");
-
-  const expenses =
-
-    value("rent") +
-
-    value("food") +
-
-    value("travel") +
-
-    value("school") +
-
-    value("other");
-
-  const remaining = income - expenses;
-
-  const result = document.getElementById("remaining");
-
-  result.textContent = remaining.toLocaleString("en-US", {
-
-    style: "currency",
-
-    currency: "USD"
-
-  });
-
-  result.style.color =
-
-    remaining < 0 ? "#b54c3a" : "#23654e";
-
-  document.getElementById("budget-note").textContent =
-
-    remaining < 0
-
-      ? "Your expenses exceed your income. Explore available assistance and identify expenses that can be reduced."
-
-      : remaining === 0
-
-      ? "Your income covers your entered expenses, but there is nothing remaining for emergency savings."
-
-      : "You have money remaining for savings, future expenses and emergencies.";
-
-}
-
-document.querySelectorAll(".money").forEach(input => {
-
-  input.addEventListener("input", updateBudget);
-
-});
-
-updateBudget();
-
-
-/* ======================================
-   RESOURCE DIRECTORY
-====================================== */
-
-const resources = [
-
-  [
-
-    "Money skills",
-
-    "CFPB Youth Financial Education",
-
-    "Financial knowledge, activities and financial decision-making.",
-
-    "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/"
-
-  ],
-
-  [
-
-    "Money skills",
-
-    "FDIC Money Smart",
-
-    "Free resources about banking, saving and financial skills.",
-
-    "https://www.fdic.gov/consumer-resource-center/teacher-online-resource-center"
-
-  ],
-
-  [
-
-    "Classroom learning",
-
-    "Next Gen Personal Finance",
-
-    "Free financial education lessons and simulations.",
-
-    "https://www.ngpf.org/"
-
-  ],
-
-  [
-
-    "College aid",
-
-    "Federal Student Aid / FAFSA",
-
-    "Federal financial aid applications, grants and student loan information.",
-
-    "https://studentaid.gov/h/apply-for-aid/fafsa"
-
-  ],
-
-  [
-
-    "College aid",
-
-    "California Cash for College",
-
-    "Free financial aid application workshops and guidance.",
-
-    "https://cash4college.csac.ca.gov/"
-
-  ],
-
-  [
-
-    "College aid",
-
-    "California Student Aid Commission",
-
-    "California financial aid and California Dream Act information.",
-
-    "https://www.csac.ca.gov/"
-
-  ],
-
-  [
-
-    "Education savings",
-
-    "CalKIDS",
-
-    "Check eligibility for college and career education savings support.",
-
-    "https://calkids.org/"
-
-  ],
-
-  [
-
-    "Career planning",
-
-    "California Colleges",
-
-    "College, career and educational planning resources.",
-
-    "https://www.californiacolleges.edu/"
-
-  ],
-
-  [
-
-    "Local employment",
-
-    "LA County Youth@Work",
-
-    "Paid work experience for eligible young people ages 14–24.",
-
-    "https://www.ajcc.lacounty.gov/job-seekers/population-specific-placement-services/youth-work-ages-14-24"
-
-  ],
-
-  [
-
-    "Local employment",
-
-    "LA City YouthSource",
-
-    "Youth education, job training and career services. Check geographic eligibility.",
-
-    "https://cid.lacity.gov/youth-services/youthsource-centers"
-
-  ],
-
-  [
-
-    "Local employment",
-
-    "LA County America's Job Centers",
-
-    "Find nearby employment services, career counseling and job training.",
-
-    "https://www.ajcc.lacounty.gov/ajcc"
-
-  ],
-
-  [
-
-    "Food assistance",
-
-    "CalFresh",
-
-    "California's SNAP food assistance program. Eligibility requirements apply.",
-
-    "https://calfresh.dss.ca.gov/food/eligibility/index.html"
-
-  ],
-
-  [
-
-    "Government assistance",
-
-    "BenefitsCal",
-
-    "Apply for CalFresh, Medi-Cal and other California public assistance programs.",
-
-    "https://benefitscal.com/"
-
-  ],
-
-  [
-
-    "Healthcare",
-
-    "Medi-Cal",
-
-    "Healthcare coverage information for eligible California residents.",
-
-    "https://www.dhcs.ca.gov/services/medi-cal/"
-
-  ],
-
-  [
-
-    "Community assistance",
-
-    "211 Los Angeles",
-
-    "Connect with local food, housing, healthcare and emergency assistance.",
-
-    "https://211la.org/"
-
-  ],
-
-  [
-
-    "Career training",
-
-    "Registered Apprenticeships",
-
-    "Explore paid apprenticeships and career training opportunities.",
-
-    "https://www.apprenticeship.gov/"
-
-  ],
-
-  [
-
-    "Accessibility",
-
-    "Job Accommodation Network",
-
-    "Free information about workplace accessibility and disability accommodations.",
-
-    "https://askjan.org/"
-
-  ],
-
-  [
-
-    "Government assistance",
-
-    "LA County DPSS",
-
-    "Public assistance programs, application support and local office information.",
-
-    "https://dpss.lacounty.gov/"
-
-  ],
-
-  [
-
-    "Credit education",
-
-    "AnnualCreditReport.com",
-
-    "Access your credit reports through the authorized official website.",
-
-    "https://www.annualcreditreport.com/"
-
-  ],
-
-  [
-
-    "Consumer protection",
-
-    "Federal Trade Commission",
-
-    "Consumer protection and financial scam prevention resources.",
-
-    "https://consumer.ftc.gov/"
-
-  ]
-
-];
-
-document.getElementById("resource-list").innerHTML =
-
-  resources.map(resource => `
-
-    <article class="resource">
-
-      <div class="small">
-
-        ${escapeText(resource[0])}
-
-      </div>
-
-      <h3>
-
-        ${escapeText(resource[1])}
-
-      </h3>
-
-      <p>
-
-        ${escapeText(resource[2])}
-
-      </p>
-
-      <a
-        href="${resource[3]}"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        Visit resource →
-
-      </a>
-
-    </article>
-
-  `).join("");
+document.getElementById('quick-close').addEventListener(
+'click',
+closeGuide
+);
 
 </script>
 
